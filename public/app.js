@@ -8,6 +8,26 @@ const resultCaption = document.getElementById('resultCaption');
 const videoList = document.getElementById('videoList');
 const clearBtn = document.getElementById('clearBtn');
 
+// Register Service Worker so Chrome Android enables "Instal" (standalone PWA)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+
+// Auto-fill URL when shared directly from the Threads app on Android (Web Share Target)
+(function handleSharedIntent() {
+  const params = new URLSearchParams(window.location.search);
+  const sharedRaw = [params.get('url'), params.get('text'), params.get('title')]
+    .filter(Boolean)
+    .join(' ');
+  const match = sharedRaw.match(/https:\/\/(?:www\.|m\.)?threads\.(?:net|com)\/[^\s]+/i);
+  if (match) {
+    input.value = match[0];
+    window.history.replaceState({}, document.title, '/');
+  }
+})();
+
 function showStatus(message, isError = false) {
   statusBox.hidden = false;
   statusBox.textContent = message;
@@ -163,7 +183,6 @@ form.addEventListener('submit', async (e) => {
     const data = await response.json();
 
     if (!response.ok) {
-      // If optional fallback backend is configured on the Worker, attempt direct download
       if (data.hasFallback) {
         await triggerStreamDownload({ url }, `threads-${data.postId || 'video'}.mp4`, null);
         return;
