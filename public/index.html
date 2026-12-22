@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101828">
+  <meta name="description" content="Unduh video postingan Threads publik langsung lewat Cloudflare Edge.">
+  <title>Threads Video Downloader</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">@</div>
+        <div>
+          <b>THREADS</b>
+          <span>VIDEO DOWNLOADER</span>
+        </div>
+      </div>
+      <span class="pill">CLOUDFLARE EDGE</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> SIMPLE · FAST · EDGE STREAMING</div>
+      <h1>Video favorit,<br><em>tersimpan.</em></h1>
+      <p>Tempel tautan postingan Threads publik untuk mengekstrak dan menyimpan videonya langsung ke perangkat Anda.</p>
+
+      <form id="downloadForm" class="form">
+        <label for="postUrl">TAUTAN POSTINGAN THREADS</label>
+        <div class="input-wrap">
+          <input
+            id="postUrl"
+            type="url"
+            placeholder="https://www.threads.com/@akun/post/..."
+            required
+            autocomplete="url"
+          >
+          <button class="paste" id="pasteBtn" type="button" aria-label="Tempel tautan">Tempel</button>
+        </div>
+        <button class="download" id="downloadBtn" type="submit">
+          <span>↓</span> PERIKSA &amp; UNDUH VIDEO
+        </button>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+      <section id="resultCard" class="result-card" hidden aria-live="polite">
+        <div class="result-head">
+          <div class="result-meta">
+            <b id="resultAuthor">@threads</b>
+            <p id="resultCaption"></p>
+          </div>
+          <button id="clearBtn" class="ghost-btn" type="button">Bersihkan</button>
+        </div>
+        <div id="videoList" class="video-list"></div>
+      </section>
+
+      <div class="note">
+        <span>ⓘ</span> Hanya untuk konten publik yang boleh Anda simpan. Tidak mendukung akun privat atau konten yang memerlukan login.
+      </div>
+    </section>
+
+    <section class="features">
+      <article>
+        <div class="feature-icon">↗</div>
+        <b>Tempel tautan</b>
+        <p>Salin link postingan Threads publik lalu tempel pada kolom di atas.</p>
+      </article>
+      <article>
+        <div class="feature-icon">⚡</div>
+        <b>Proses di Cloudflare Edge</b>
+        <p>Ekstraksi dan streaming video berjalan tanpa server berat atau penyimpanan file sementara.</p>
+      </article>
+      <article>
+        <div class="feature-icon">↓</div>
+        <b>Simpan MP4</b>
+        <p>Mendukung video tunggal maupun carousel dengan streaming langsung ke perangkat.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>THREADS VIDEO DOWNLOADER · CLOUDFLARE WORKERS</span>
+      <span>Gunakan secara bertanggung jawab &amp; patuhi hak cipta.</span>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
